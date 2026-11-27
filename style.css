@@ -1,0 +1,38 @@
+:root{
+  --bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b667a;--line:#d5dce6;
+  --acc:#2f5bff;--on-acc:#fff;--err:#b42318;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1626;--card:#18223a;--ink:#e8edf7;--mute:#9aa6bd;--line:#2a3652;--acc:#7b96ff;--on-acc:#0b1020;--err:#ff8a80}
+}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18223a;--ink:#e8edf7;--mute:#9aa6bd;--line:#2a3652;--acc:#7b96ff;--on-acc:#0b1020;--err:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:clamp(20px,6vw,64px) 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 28px}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+.box,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:block;font-weight:500;margin:0 0 14px}
+input,textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{padding:11px 18px;border:0;border-radius:6px;background:var(--acc);color:var(--on-acc);font:inherit;font-weight:500;cursor:pointer}
+button:disabled{opacity:.6}
+button.ghost{background:none;color:var(--ink);padding:8px 10px}
+button.ghost[aria-pressed="true"],button.ghost.on{background:var(--card);border:1px solid var(--line)}
+button.ghost{border:1px solid transparent}
+.err{color:var(--err);margin:0 0 14px}
+.row{display:flex;gap:10px}.row input{margin:0}
+.panel{margin-top:20px}.panel p{margin:0}.panel .g{margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item small{display:block;color:var(--mute)}
+.del{background:none;color:var(--err);padding:0 4px;align-self:flex-start}
+.note{color:var(--mute);font-size:14px;margin-top:24px}

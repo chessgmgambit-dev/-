@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Помощник</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <strong>Помощник</strong>
+  <nav id="nav" hidden>
+    <button class="ghost" id="n-ask" type="button">Спросить</button>
+    <button class="ghost" id="n-kb" type="button" hidden>База знаний</button>
+    <span id="who"></span>
+    <button class="ghost" id="logout" type="button">Выйти</button>
+  </nav>
+</header>
+
+<section id="auth" hidden>
+  <h1 id="a-title">Вход</h1>
+  <p class="lead" id="a-lead">Войдите, чтобы задать вопрос.</p>
+  <div class="tabs">
+    <button class="ghost" id="t-login" type="button" aria-pressed="true">Вход</button>
+    <button class="ghost" id="t-reg" type="button" aria-pressed="false">Регистрация</button>
+  </div>
+  <form class="box" id="auth-form">
+    <p class="err" id="a-err" role="alert" hidden></p>
+    <label>Имя пользователя<input id="a-name" required minlength="3" maxlength="32" autocomplete="username"></label>
+    <label>Пароль<input id="a-pw" type="password" required minlength="8" autocomplete="current-password"></label>
+    <button id="a-go">Войти</button>
+  </form>
+</section>
+
+<section id="ask" hidden>
+  <h1>Задайте вопрос</h1>
+  <p class="lead">Отвечу по базе знаний. Если там нет ответа, дам ссылку на поиск в Google.</p>
+  <form class="row" id="ask-form">
+    <input id="q" placeholder="Например: как зарегистрироваться?" required maxlength="300" aria-label="Вопрос">
+    <button>Спросить</button>
+  </form>
+  <div id="out"></div>
+</section>
+
+<section id="kbv" hidden>
+  <h1>База знаний</h1>
+  <p class="lead">Добавляйте вопросы и ответы. Ключевые слова помогают находить запись, когда вопрос сформулирован иначе.</p>
+  <form class="box" id="kb-form">
+    <label>Вопрос<input id="k-q" required maxlength="200"></label>
+    <label>Ключевые слова (через пробел)<input id="k-k" maxlength="200"></label>
+    <label>Ответ<textarea id="k-a" required rows="3" maxlength="2000"></textarea></label>
+    <button>Добавить</button>
+  </form>
+  <div class="panel" id="kb-list"></div>
+</section>
+
+<p class="note">Аккаунты и база знаний хранятся только в этом браузере. Первый зарегистрированный пользователь становится администратором.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
